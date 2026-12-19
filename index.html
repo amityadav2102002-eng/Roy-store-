@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roy Store – Stationery, Printouts & Xerox, Tangra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fdfdfb;--rule:#cfe0f3;--ink:#1f3a8a;--text:#1b2233;--muted:#5b6475;--red:#d2453b;--hl:#ffe45c;--card:#fff;--line:#dfe6f0}
+@media (prefers-color-scheme:dark){:root{--paper:#141a2b;--rule:#22304f;--ink:#9db8ff;--text:#eef1f8;--muted:#a3adc2;--card:#1b2338;--line:#2b3654;--hl:#6d5d00}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--text);background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);line-height:1.55}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--red)}
+header .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--ink)}
+nav{margin-left:auto;display:flex;gap:16px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem}
+.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink)}.btn.wa{background:#1fa855;border-color:#1fa855}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:56px 0 40px}.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;max-width:14ch;color:var(--ink)}
+.hero mark{background:var(--hl);color:inherit;padding:0 .15em}.hero p{max-width:46ch;font-size:1.1rem;margin:18px 0 24px}
+.status{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem;border:2px solid var(--line);background:var(--card);margin-bottom:16px}
+.status.open{border-color:#1fa855;color:#157a3e}.status.closed{border-color:var(--red);color:var(--red)}
+.row{display:flex;gap:12px;flex-wrap:wrap}section{padding:36px 0}
+section>.wrap>h2{font-size:2rem;margin-bottom:6px}.sub{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.margin{border-left:3px solid var(--red);padding-left:18px}
+.grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.grid>.pcard{flex:0 0 190px;min-width:190px;scroll-snap-align:start}.print .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));overflow:visible;scroll-snap-type:none}.print .grid>.card{min-width:0;flex:initial}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:16px}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;font-weight:800;color:var(--ink)}
+.print .card h3{font-size:1.1rem;margin-bottom:4px}.print .btn{margin-top:12px;width:100%;text-align:center}
+.tools{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.tools input{flex:1;min-width:180px}
+.pimg{height:130px;border-radius:8px;display:grid;place-items:center;font-size:2.4rem;margin-bottom:10px;background:var(--rule);overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}.pimg .img-fallback{font-size:2.4rem}
+.pcard h3{font-size:1.05rem;margin-bottom:6px}.mrp{color:var(--muted);text-decoration:line-through;margin-left:6px;font-size:.9rem}
+.off{background:var(--hl);color:var(--text);font-weight:700;font-size:.8rem;padding:1px 7px;border-radius:4px;margin-left:6px}
+.sp{font-weight:700;font-size:1.25rem}.pcard .btn{width:100%;margin-top:10px;padding:8px}
+.owner-bar{display:none;background:var(--hl);color:#1b2233;padding:10px 0;font-weight:500}
+body.owner .owner-bar{display:block}.own-actions{display:none;gap:6px;margin-top:8px}
+body.owner .own-actions{display:flex}.own-actions button{flex:1;font:inherit;font-size:.85rem;padding:5px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.contact{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.contact h3{font-size:1.05rem;margin-bottom:6px}.hours td{padding:2px 14px 2px 0}
+footer{padding:28px 0;color:var(--muted);font-size:.9rem;border-top:2px solid var(--red);background:var(--paper)}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:var(--paper);border-left:2px solid var(--red);z-index:40;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column}
+.drawer.on{transform:none}.drawer header{position:static;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.dbody{flex:1;overflow:auto;padding:14px 18px}.dfoot{padding:14px 18px;border-top:1.5px solid var(--line)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:1rem}
+dialog{border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--text);padding:22px;max-width:440px;width:92%}
+dialog::backdrop{background:rgba(10,15,30,.55)}dialog label{display:block;margin:10px 0 4px;font-weight:500}
+dialog input,dialog select{width:100%}.badge{background:var(--red);color:#fff;border-radius:99px;font-size:.75rem;padding:1px 7px;margin-left:4px}
+.note{font-size:.85rem;color:var(--muted)}#message{margin:12px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){nav a.hide{display:none}.grid>.pcard{flex-basis:165px;min-width:165px}.pimg{height:125px}}@media(prefers-reduced-motion:reduce){.drawer{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="owner-bar"><div class="wrap row" style="justify-content:space-between;align-items:center">
+<span>Owner mode is on. Products are saved online for all customers.</span>
+<span class="row"><button class="btn" onclick="openProduct()">Add product</button><button class="btn alt" onclick="ownerOut()">Log out</button></span>
+</div></div>
+<header><div class="wrap">
+<a class="logo" href="#top">Roy Store</a>
+<nav><a class="hide" href="#print">Print &amp; Xerox</a><a class="hide" href="#shop">Shop</a><a class="hide" href="#contact">Contact</a>
+<button class="btn alt" onclick="toggleCart(true)" aria-label="Open cart">Cart<span class="badge" id="cartCount">0</span></button></nav>
+</div></header>
+<main id="top">
+<div class="wrap hero"><span class="status" id="status">Checking hours…</span>
+<h1>Notebooks, pens, <mark>printouts</mark> and Xerox.</h1>
+<p>Everything for school, college and office, from one shop in China Town, Tangra. Order online and get home delivery within about 500 metres.</p>
+<div class="row"><a class="btn" href="#shop">Shop stationery</a><a class="btn wa" href="#print">Send a file to print</a></div></div>
+<section id="print" class="print"><div class="wrap"><h2>Print &amp; Xerox</h2>
+<p class="sub margin">Pick a service. WhatsApp opens with a message ready. Send your PDF there and we’ll print it.</p>
+<div class="grid" id="printGrid"></div><p class="note">Home delivery for orders of Rs 100 or more, within about 500 metres.</p></div></section>
+<section id="shop"><div class="wrap"><h2>Stationery shop</h2><p class="sub margin">Browse stationery products and order on WhatsApp.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products" oninput="renderProducts()"><select id="cat" aria-label="Category" onchange="renderProducts()"></select></div>
+<div id="message">Loading products…</div><div class="grid" id="products"></div><p id="empty" class="note" hidden>No product matches your search. Try another word.</p>
+</div></section>
+<section id="contact"><div class="wrap"><h2>Visit or call</h2><p class="sub margin">We’re at China Town, Tangra.</p>
+<div class="contact">
+<div class="card"><h3>Address</h3>China Town, Tangra, Kolkata 700046<br><span class="note">Plus code: G9WP+CP Kolkata, West Bengal</span><br><br><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=G9WP%2BCP+Kolkata">Open in Google Maps</a></div>
+<div class="card"><h3>Opening hours</h3><table class="hours"><tr><td>Mon–Wed, Fri–Sun</td><td>10 am – 10 pm</td></tr><tr><td>Thursday</td><td>10 am – 3 pm</td></tr></table></div>
+<div class="card"><h3>Talk to us</h3>Phone: <a href="tel:+917542918893">7542918893</a><br>Email: <a href="mailto:amityadav2102002@gmail.com">amityadav2102002@gmail.com</a><br><br><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/917542918893">Chat on WhatsApp</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap row" style="justify-content:space-between"><span>© Roy Store, Tangra, Kolkata</span><a href="#" onclick="ownerIn();return false">Owner login</a></div></footer>
+<aside class="drawer" id="drawer" aria-label="Cart"><header><h3>Your cart</h3><button class="btn alt" onclick="toggleCart(false)">Close</button></header>
+<div class="dbody" id="cartBody"></div><div class="dfoot"><div class="row" style="justify-content:space-between"><b>Total</b><b id="total">Rs 0</b></div>
+<p class="note" id="delNote"></p><button class="btn" style="width:100%" onclick="openCheckout()" id="checkoutBtn">Place order</button></div></aside>
+<dialog id="coDlg"><h3>Place your order</h3><label for="cName">Your name</label><input id="cName" autocomplete="name">
+<label for="cAddr">Delivery address</label><input id="cAddr" autocomplete="street-address" placeholder="Leave empty to pick up from the shop">
+<label for="cPay">Payment</label><select id="cPay"><option>Cash on delivery / at shop</option><option>UPI (pay after we confirm)</option></select>
+<p class="note">Your order goes to the shop on WhatsApp. We confirm it and the payment details there.</p>
+<div class="row"><button class="btn wa" onclick="sendOrder()">Send order on WhatsApp</button><button class="btn alt" onclick="coDlg.close()">Cancel</button></div></dialog>
+<dialog id="loginDlg"><h3>Owner login</h3><p class="note">Sign in with the owner email and password created in Supabase Authentication.</p>
+<label for="ownerEmail">Owner email</label><input id="ownerEmail" type="email" autocomplete="username">
+<label for="ownerPassword">Password</label><input id="ownerPassword" type="password" autocomplete="current-password">
+<p class="note" id="loginErr"></p><div class="row"><button class="btn" onclick="checkOwnerLogin()">Log in</button><button class="btn alt" onclick="loginDlg.close()">Cancel</button></div></dialog>
+<dialog id="pDlg"><h3 id="pTitle">Add product</h3>
+<label for="pName">Name</label><input id="pName">
+<label for="pCat">Category</label><input id="pCat" list="cats" placeholder="Notebooks, Pens, Paper…"><datalist id="cats"></datalist>
+<label for="pMrp">MRP (Rs)</label><input id="pMrp" type="number" min="0" step="0.01">
+<label for="pPrice">Selling price (Rs)</label><input id="pPrice" type="number" min="0" step="0.01">
+<label for="pStock">Stock quantity</label><input id="pStock" type="number" min="0" step="1" value="0">
+<label for="pPhoto">Product photo</label><input id="pPhoto" type="file" accept="image/*">
+<p class="note" id="photoNote">Choose a photo from your phone. It will be uploaded to shared cloud storage.</p>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="saveProduct()">Save product</button><button class="btn alt" onclick="pDlg.close()">Cancel</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Supabase public browser settings. Never put a service_role/secret key here. */
+const SUPABASE_URL = "https://lemexqcqgbyemenfrkwd.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlbWV4cWNxZ2J5ZW1lbmZya3dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzMTkyOTcsImV4cCI6MjEwOTg5NTI5N30.RU-84s5DBOsjhrLgpjNm6JMOGyaDVF_nYtxCJ3TsUcE";
+const BUCKET = "Product - image";
+const SHOP_WA = "917542918893";
+const PRINT = [
+{t:"Colour printout",p:"Rs 10 per page",m:"colour printout"},
+{t:"Black & white printout",p:"Rs 3 per page",m:"black and white printout"},
+{t:"Xerox",p:"Rs 2 per page",m:"Xerox (single side)"},
+{t:"Xerox, double sided",p:"Rs 3 per page",m:"double-sided Xerox"}
+];
+const $ = id => document.getElementById(id);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let products = [], cart = load("roy_cart", {}), editId = null, currentEditImage = null;
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const rs = n => "Rs " + (Math.round(Number(n||0)*100)/100).toString();
+function selling(p){return Number(p.price ?? p.mrp ?? 0)}
+function discount(p){const m=Number(p.mrp||0),s=selling(p);return m>s&&m>0?Math.round((m-s)*100/m):0}
+function status(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,close=d.getDay()===4?15:22,open=h>=10&&h<close,el=$("status");el.textContent=open?"Open now, until "+(close===15?"3 pm":"10 pm"):"Closed now. Opens at 10 am";el.className="status "+(open?"open":"closed")}
+function renderPrint(){$("printGrid").innerHTML=PRINT.map((s,i)=>`<div class="card"><h3>${s.t}</h3><div class="price">${s.p.split(" per")[0]}</div><span class="note">per page</span><button class="btn wa" onclick="printWA(${i})">Send PDF on WhatsApp</button></div>`).join("")}
+function printWA(i){const msg=`Hello Roy Store, I need a ${PRINT[i].m}. I'm sending the PDF now. Please print it and tell me the total.`;window.open(`https://wa.me/${SHOP_WA}?text=${encodeURIComponent(msg)}`,"_blank")}
+async function fetchProducts(){
+ $("message").textContent="Loading products…";
+ const {data,error}=await db.from("products").select("*").order("id",{ascending:false});
+ if(error){$("message").textContent="Could not load products: "+error.message;return}
+ products=data||[];renderProducts();renderCart();
+ $("message").textContent=products.length?"Products loaded from the online store.":"No products added yet. Owner can log in and add the first product.";
+}
+function renderProducts(){
+ const q=$("q").value.trim().toLowerCase(),c=$("cat").value;
+ const cats=[...new Set(products.map(p=>p.category||"Other"))].sort();
+ $("cat").innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option value="${esc(x)}" ${x===c?"selected":""}>${esc(x)}</option>`).join("");
+ $("cats").innerHTML=cats.map(x=>`<option value="${esc(x)}">`).join("");
+ const list=products.filter(p=>(!c||(p.category||"Other")===c)&&(!q||((p.name||"")+(p.category||"")).toLowerCase().includes(q)));
+ $("empty").hidden=list.length>0;
+ $("products").innerHTML=list.map(p=>{const d=discount(p),img=p.image_url?`<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.replaceWith(Object.assign(document.createElement("span"),{className:"img-fallback",textContent:"📦"}))">`:`<span class="img-fallback">📦</span>`;
+ return `<div class="card pcard"><div class="pimg">${img}</div><h3>${esc(p.name)}</h3><div><span class="sp">${rs(selling(p))}</span>${d>0?`<span class="mrp">${rs(p.mrp)}</span><span class="off">${d}% off</span>`:""}</div><button class="btn" onclick="add(${p.id})">Add to cart</button><div class="own-actions"><button onclick="openProduct(${p.id})">Edit</button><button onclick="delProduct(${p.id})">Delete</button></div></div>`;
+ }).join("");
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function add(id){cart[id]=(cart[id]||0)+1;save("roy_cart",cart);renderCart();toggleCart(true)}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save("roy_cart",cart);renderCart()}
+function cartItems(){return Object.keys(cart).map(id=>({p:products.find(x=>x.id==id),n:cart[id]})).filter(x=>x.p)}
+function total(){return cartItems().reduce((s,x)=>s+selling(x.p)*x.n,0)}
+function renderCart(){const items=cartItems(),t=total();$("cartCount").textContent=items.reduce((s,x)=>s+x.n,0);
+ $("cartBody").innerHTML=items.length?items.map(({p,n})=>`<div class="item"><div><b>${esc(p.name)}</b><div class="qty"><button onclick="chg(${p.id},-1)">−</button>${n}<button onclick="chg(${p.id},1)">+</button></div></div><b>${rs(selling(p)*n)}</b></div>`).join(""):'<p class="note">Your cart is empty. Add something from the shop.</p>';
+ $("total").textContent=rs(t);$("delNote").textContent=t>=100?"You get home delivery within about 500 metres.":`Add ${rs(100-t)} more for home delivery within about 500 metres.`;$("checkoutBtn").disabled=!items.length}
+function toggleCart(on){$("drawer").classList.toggle("on",on)}function openCheckout(){$("coDlg").showModal()}
+function sendOrder(){const items=cartItems();if(!items.length)return;const lines=items.map(({p,n})=>`• ${p.name} x ${n} = ${rs(selling(p)*n)}`).join("\n");
+ const msg=`New order for Roy Store\n\n${lines}\n\nTotal: ${rs(total())}\nName: ${$("cName").value||"-"}\nAddress: ${$("cAddr").value||"Pick up from shop"}\nPayment: ${$("cPay").value}`;
+ window.open(`https://wa.me/${SHOP_WA}?text=${encodeURIComponent(msg)}`,"_blank");$("coDlg").close()}
+async function ownerIn(){ $("loginErr").textContent="";$("ownerEmail").value="";$("ownerPassword").value="";$("loginDlg").showModal()}
+async function checkOwnerLogin(){
+ $("loginErr").textContent="Signing in…";
+ const {error}=await db.auth.signInWithPassword({email:$("ownerEmail").value.trim(),password:$("ownerPassword").value});
+ if(error){$("loginErr").textContent=error.message;return}
+ document.body.classList.add("owner");$("loginDlg").close();
+}
+async function ownerOut(){await db.auth.signOut();document.body.classList.remove("owner")}
+async function restoreSession(){const {data}=await db.auth.getSession();if(data.session)document.body.classList.add("owner")}
+async function openProduct(id){
+ const p=products.find(x=>x.id===id)||{name:"",category:"",mrp:0,price:0,stock:0,image_url:null};
+ editId=id||null;currentEditImage=p.image_url||null;$("pTitle").textContent=id?"Edit product":"Add product";
+ $("pName").value=p.name;$("pCat").value=p.category||"";$("pMrp").value=p.mrp??"";$("pPrice").value=p.price??"";$("pStock").value=p.stock??0;$("pPhoto").value="";$("photoNote").textContent=currentEditImage?"Current photo kept unless you choose a new one.":"Choose a photo from your phone."; $("pDlg").showModal()
+}
+async function saveProduct(){
+ const name=$("pName").value.trim(),category=$("pCat").value.trim()||"Other",mrp=Number($("pMrp").value),price=Number($("pPrice").value),stock=Math.max(0,parseInt($("pStock").value||"0",10));
+ if(!name||$("pMrp").value===""||$("pPrice").value===""||!Number.isFinite(mrp)||!Number.isFinite(price)||mrp<0||price<0){alert("Enter product name, MRP and selling price.");return}
+ const {data:sessionData}=await db.auth.getSession();if(!sessionData.session){alert("Please log in again as owner.");return}
+ const file=$("pPhoto").files[0];let image_url=currentEditImage;
+ if(file){
+   const safeName=file.name.toLowerCase().replace(/[^a-z0-9._-]/g,"-");
+   const path=`${sessionData.session.user.id}/${Date.now()}-${safeName}`;
+   $("photoNote").textContent="Uploading photo…";
+   const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+   if(uploadError){alert("Photo upload failed: "+uploadError.message);$("photoNote").textContent="Choose a photo from your phone.";return}
+   const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(path);image_url=urlData.publicUrl;
+ }
+ const row={name,category,mrp,price,stock,image_url};
+ let result;
+ if(editId)result=await db.from("products").update(row).eq("id",editId);
+ else result=await db.from("products").insert(row);
+ if(result.error){alert("Could not save product: "+result.error.message);return}
+ $("pDlg").close();await fetchProducts()
+}
+async function delProduct(id){if(!confirm("Delete this product?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error){alert("Delete failed: "+error.message);return}delete cart[id];save("roy_cart",cart);await fetchProducts()}
+restoreSession();status();setInterval(status,60000);renderPrint();fetchProducts();
+</script>
+</body>
+</html>
